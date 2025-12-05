@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Café Billing System</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f0f0;
+        padding: 20px;
+    }
+    h1 { text-align: center; }
+    table {
+        width: 50%;
+        margin: auto;
+        border-collapse: collapse;
+        background: white;
+    }
+    th, td {
+        padding: 12px;
+        border: 1px solid #ccc;
+        text-align: center;
+    }
+    button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    #bill {
+        width: 50%;
+        margin: 20px auto;
+        padding: 20px;
+        background: white;
+        border: 1px solid #ccc;
+    }
+</style>
+</head>
+<body>
+
+<h1 style="background-color: rgb(164, 59, 59); color: #f0f0f0; padding: 10px;font-family:;">☕ CAFE BILLING  SYSTEM</h1>
+
+<table>
+    <tr>
+        <th>Item</th>
+        <th>Price (₹)</th>
+        <th>Quantity</th>
+    </tr>
+
+    <tr>
+        <td>Coffee</td>
+        <td>50</td>
+        <td><input id="coffee" type="number" value="0" min="0"></td>
+    </tr>
+
+    <tr>
+        <td>Burger</td>
+        <td>120</td>
+        <td><input id="burger" type="number" value="0" min="0"></td>
+    </tr>
+
+    <tr>
+        <td>Fries</td>
+        <td>80</td>
+        <td><input id="fries" type="number" value="0" min="0"></td>
+    </tr>
+</table>
+
+<div style="text-align:center;">
+    <button onclick="calculateBill()">Calculate Bill</button>
+</div>
+
+<div id="bill">
+    <h2>Bill Summary</h2>
+    <p id="output">No items selected.</p>
+</div>
+
+<script>
+function calculateBill() {
+    let coffee = document.getElementById("coffee").value * 50;
+    let burger = document.getElementById("burger").value * 120;
+    let fries = document.getElementById("fries").value * 80;
+
+    let subtotal = coffee + burger + fries;
+    let tax = subtotal * 0.05; // 5% GST
+    let total = subtotal + tax;
+
+    document.getElementById("output").innerHTML =
+        `<strong>Subtotal:</strong> ₹${subtotal}<br>
+         <strong>Tax (5%):</strong> ₹${tax.toFixed(2)}<br>
+         <strong>Total Amount:</strong> ₹${total.toFixed(2)}`;
+}
+</script>
+
+</body>
+</html>

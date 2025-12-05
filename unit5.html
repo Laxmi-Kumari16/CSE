@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function add(a,b){
+            return a+b;
+        }
+        let x=add(5,3);
+        document.write(x);
+        const multiply= function(a,b){
+            return a*b
+        }
+        document.write('   ');
+        document.write(multiply(5,3)+"<br>");
+        document.write('   ');
+
+
+    </script><br>
+// Write a func. to check if the fun. is even or odd! <br>
+    <script>
+        function isEvenOdd(a){
+            if (a%2===0){return "Even"}
+            else{return "Odd"}
+            
+        } 
+        document.write( isEvenOdd(5))  </script><br>
+//Write a function name "Welcome_user" where the default name is "Guest"
+that displays welcome when the function is called without any argument.It 
+must use the default value "Guest". 
+call the function three times.
+1.without Passing any value;
+2.passing own name;
+3.passing any other name; <br>
+<pre>
+<script>
+    function welcomeUser(name='Guest'){
+        document.write("Welcome"+name+'\n')
+    };
+    welcomeUser();
+    welcomeUser('Laxmi');
+    welcomeUser("Anjali");
+</script></pre>
+//Define a function named findSquare(x) that returns the square of the given number. Store the returned value inside a variable and print it on a webpage.[test the function with input 5,10,14] <br>
+<pre><script>
+    function findSquare(x){
+        return x**2+'\n'
+    };
+    const a=findSquare(5)
+    document.write(a)
+    document.write(findSquare(10))
+    document.write(findSquare(14))
+</script></pre>
+//Write a function called calculateSI(p,q,r) that calculate the simple interest using the formula <br>
+SI=(p*q*r)/100, Print the result in the format: "Simple Interest=Value". Test the function with the three different inputs. <br>
+<pre><script>
+    function calculateSI(p,q,t){
+        return (p*q*t)/100 + '\n'
+    };
+    document.write(calculateSI(500,2,2));
+    document.write(calculateSI(2012,20,2));
+    document.write(calculateSI(810,16,22));
+</script></pre>
+//Modify the above program with default values where p=1000,r=5,t=1. <br>
+<pre><script>
+    function calculateSI(p=1000,q=5,t=1){
+        return (p*q*t)/100 + '\n'
+    };
+    document.write(calculateSI());
+    document.write(calculateSI(120,20,2));
+    document.write(calculateSI(8000,16,22));
+</script></pre>
+</body>
+</html>

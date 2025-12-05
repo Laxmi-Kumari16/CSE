@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cafe Billing System</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+        .page {
+            max-width: 900px;
+            margin: 30px auto;
+            background: #ffffff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        header {
+            background-color: #7b2f2f;
+            color: #fff;
+            padding: 18px 40px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+        main {
+            padding: 30px 40px 40px;
+            text-align: center;
+        }
+        .items-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .item-card {
+            flex: 1;
+            border: 1px solid #ddd;
+            padding: 18px 15px 22px;
+            border-radius: 4px;
+        }
+
+        .item-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 17px;
+        }
+
+        .item-price {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 12px;
+        }
+
+        .qty-label {
+            font-size: 14px;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .qty-input {
+            width: 70px;
+            padding: 5px 6px;
+            border: 1px solid #bbb;
+            border-radius: 3px;
+            text-align: center;
+        }
+
+        #calcBtn {
+            background-color: #7b2f2f;
+            color: #fff;
+            border: none;
+            padding: 10px 26px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 16px;
+        }
+
+        #calcBtn:hover {
+            opacity: 0.9;
+        }
+
+        .total {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .total span {
+            font-weight: 700;
+        }
+
+        footer {
+            margin-top: 25px;
+            padding: 10px 40px 16px;
+            font-size: 11px;
+            color: #777;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <header>
+        <h1>CAFE BILLING SYSTEM</h1>
+    </header>
+
+    <main>
+        <div class="items-row">
+
+            
+            <div class="item-card">
+                <div class="item-title">☕ Coffee</div>
+                <div class="item-price">Coffee – ₹50</div>
+
+                <label class="qty-label" for="coffeeQty">Qty:</label>
+                <input type="number" id="coffeeQty" class="qty-input" min="0" value="0">
+            </div>
+
+            
+            <div class="item-card">
+                <div class="item-title">🍔 Burger</div>
+                <div class="item-price">Burger – ₹80</div>
+
+                <label class="qty-label" for="burgerQty">Qty:</label>
+                <input type="number" id="burgerQty" class="qty-input" min="0" value="0">
+            </div>
+
+            <div class="item-card">
+                <div class="item-title">🍟 Fries</div>
+                <div class="item-price">Fries – ₹40</div>
+
+                <label class="qty-label" for="friesQty">Qty:</label>
+                <input type="number" id="friesQty" class="qty-input" min="0" value="0">
+            </div>
+        </div>
+
+        <button id="calcBtn">CALCULATE BILL</button>
+
+        <p class="total">
+            Total Amount: ₹ <span id="totalAmount">0</span>
+        </p>
+
+        <footer>
+            © Campus Café 2025 | Mail: cafe@college.edu
+        </footer>
+    </main>
+</div>
+
+<script>
+    const PRICE_COFFEE = 50;
+    const PRICE_BURGER = 80; 
+    const PRICE_FRIES  = 40;
+
+    const coffeeInput = document.getElementById("coffeeQty");
+    const burgerInput = document.getElementById("burgerQty");
+    const friesInput  = document.getElementById("friesQty");
+    const totalSpan   = document.getElementById("totalAmount");
+    const calcBtn     = document.getElementById("calcBtn");
+
+    calcBtn.addEventListener("click", function () {
+        const coffeeQty = Number(coffeeInput.value) || 0;
+        const burgerQty = Number(burgerInput.value) || 0;
+        const friesQty  = Number(friesInput.value) || 0;
+
+        const total =
+            coffeeQty * PRICE_COFFEE +
+            burgerQty * PRICE_BURGER +
+            friesQty  * PRICE_FRIES;
+
+        totalSpan.textContent = total;
+    });
+</script>
+</body>
+</html>
